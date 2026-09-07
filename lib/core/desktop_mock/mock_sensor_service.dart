@@ -21,36 +21,39 @@ class MockSensorService implements SensorService {
   Future<void> initialiseSensor() async {
     _statusController.add(SensorStatus.initialising);
     await Future.delayed(const Duration(seconds: 2));
-    _mockSensorSubscription = Stream.periodic(Duration(microseconds: 3333), (
-      i,
-    ) {
-      final v = i.toDouble();
-      return AggregateSensorData(
-        rawAccel: (
-          x: v,
-          y: v,
-          z: v,
-          timestamp: DateTime.now().millisecondsSinceEpoch,
-        ),
-        cleanAccel: (
-          x: v,
-          y: v,
-          z: v,
-          timestamp: DateTime.now().millisecondsSinceEpoch,
-        ),
-        gyro: (
-          x: v,
-          y: v,
-          z: v,
-          timestamp: DateTime.now().millisecondsSinceEpoch,
-        ),
-        gps: (
-          speed: v,
-          accuracy: v,
-          timestamp: DateTime.now().millisecondsSinceEpoch,
-        ),
-      );
-    }).listen(_sensorController.add);
+
+    Stream<TimestampedVector3D> timestampedRawAccel = Stream.periodic(
+      Duration(milliseconds: 10),
+      (i) => i,
+    ).map((i) => (timestamp: i, x: 999, y: 999, z: 999));
+
+    Stream<TimestampedVector3D> timestampedCleanAccel = Stream.periodic(
+      Duration(milliseconds: 10),
+      (i) => i + 1,
+    ).map((i) => (timestamp: i, x: 999, y: 999, z: 999));
+
+    Stream<TimestampedVector3D> timestampedGyro = Stream.periodic(
+      Duration(milliseconds: 10),
+      (i) => i + 2,
+    ).map((i) => (timestamp: i, x: 999, y: 999, z: 999));
+
+    Stream<TimestampedGpsSpeed> timestampedSpeed = Stream.periodic(
+      Duration(milliseconds: 1000),
+      (i) => i + 3,
+    ).map((i) => (timestamp: i, speed: 99, accuracy: 9));
+
+    _mockSensorSubscription = CombineLatestStream.combine4(
+      timestampedRawAccel,
+      timestampedCleanAccel,
+      timestampedGyro,
+      timestampedSpeed,
+      (raw, clean, gyro, gps) => AggregateSensorData(
+        rawAccel: raw,
+        cleanAccel: clean,
+        gyro: gyro,
+        gps: gps,
+      ),
+    ).listen((aggregateData) => _sensorController.add(aggregateData));
     _statusController.add(SensorStatus.active);
   }
 
