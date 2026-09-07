@@ -36,6 +36,7 @@ class ClassifierService {
 
   void initialize(Stream<AggregateSensorData> sensorStream) {
     _sensorSubscription?.cancel();
+    _nextCheckpoint = null;
     _sensorSubscription = sensorStream.listen(_process);
   }
 
