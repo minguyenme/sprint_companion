@@ -156,8 +156,7 @@ class ActiveSessionRepository {
   Future<void> stopCapture({
     required void Function(ActiveSessionError) onError,
   }) async {
-    if (_statusController.value != ActiveSessionStatus.capturing ||
-        _sessionLog.isEmpty) {
+    if (_statusController.value != ActiveSessionStatus.capturing) {
       switch (_statusController.value) {
         case ActiveSessionStatus.inactive:
         case ActiveSessionStatus.initializing:
@@ -191,7 +190,7 @@ class ActiveSessionRepository {
       }
 
       final resolvedName =
-          'log_num_${_sessionLog[0].data.rawAccel.timestamp.toString()}';
+          'log_num_${_sessionLog.isEmpty ? '0' : _sessionLog[0].data.rawAccel.timestamp.toString()}';
 
       final sessionExport = {
         'metadata': {
