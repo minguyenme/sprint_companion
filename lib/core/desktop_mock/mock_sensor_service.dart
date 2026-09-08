@@ -29,17 +29,17 @@ class MockSensorService implements SensorService {
 
     Stream<TimestampedVector3D> timestampedCleanAccel = Stream.periodic(
       Duration(milliseconds: 10),
-      (i) => i + 1,
+      (i) => i,
     ).map((i) => (timestamp: i, x: 999, y: 999, z: 999));
 
     Stream<TimestampedVector3D> timestampedGyro = Stream.periodic(
       Duration(milliseconds: 10),
-      (i) => i + 2,
+      (i) => i,
     ).map((i) => (timestamp: i, x: 999, y: 999, z: 999));
 
     Stream<TimestampedGpsSpeed> timestampedSpeed = Stream.periodic(
       Duration(milliseconds: 1000),
-      (i) => i + 3,
+      (i) => i,
     ).map((i) => (timestamp: i, speed: 99, accuracy: 9));
 
     _mockSensorSubscription = CombineLatestStream.combine4(
