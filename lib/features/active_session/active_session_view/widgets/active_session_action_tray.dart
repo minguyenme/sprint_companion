@@ -14,19 +14,30 @@ class ActiveSessionActionTray extends StatelessWidget {
       (viewModel) => viewModel.status,
     );
 
-    if (status == ActiveSessionStatus.inactive ||
-        status == ActiveSessionStatus.initializing ||
-        status == ActiveSessionStatus.idle) {
-      return const Row(
-        children: [Expanded(child: ActiveSessionPrimaryButton())],
-      );
-    }
+    final canReset =
+        status != ActiveSessionStatus.inactive &&
+        status != ActiveSessionStatus.initializing &&
+        status != ActiveSessionStatus.idle;
 
-    return const Row(
+    return Stack(
       children: [
-        ActiveSessionResetButton(),
-        SizedBox(width: 16),
-        Expanded(child: ActiveSessionPrimaryButton()),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AnimatedOpacity(
+            duration: const Duration(milliseconds: 250),
+            opacity: canReset ? 1 : 0,
+            child: const ActiveSessionResetButton(),
+          ),
+        ),
+        AnimatedPadding(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.ease,
+          padding: EdgeInsets.only(left: canReset ? 80 : 0),
+          child: const SizedBox(
+            width: double.infinity,
+            child: ActiveSessionPrimaryButton(),
+          ),
+        ),
       ],
     );
   }
