@@ -7,6 +7,7 @@ import '../../../core/analysis/analyzer_service.dart';
 import '../active_session_repository.dart';
 import '../active_session_view_model.dart';
 import 'widgets/active_session_action_tray.dart';
+import 'widgets/active_session_dashboard.dart';
 
 class ActiveSessionView extends StatelessWidget {
   const ActiveSessionView({super.key});
@@ -50,8 +51,10 @@ class _ActiveSessionContent extends StatelessWidget {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [const ActiveSessionActionTray()],
+            children: [
+              const ActiveSessionDashboard(),
+              const SizedBox(height: 32),
+              const ActiveSessionActionTray()],
           ),
         ),
       ),
