@@ -16,9 +16,9 @@ class ActiveSessionMetricCard extends StatelessWidget {
 
     return Card(
       child: SizedBox(
-        height: 88,
+        height: 80,
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -28,11 +28,14 @@ class ActiveSessionMetricCard extends StatelessWidget {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
                 maxLines: 1,
-                overflow: TextOverflow.fade,
+                overflow: TextOverflow.ellipsis,
               ),
-              Text(value,
-              maxLines: 2,
-              overflow: TextOverflow.fade,),
+              Text(
+                value,
+                style: theme.textTheme.labelLarge?.copyWith(fontSize: 24),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),

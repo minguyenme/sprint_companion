@@ -37,22 +37,22 @@ class ActiveSessionViewModel extends ChangeNotifier {
 
   ActiveSessionStatus get status => _status;
   AnalysisUi get analysisUi => (
-    version: _analysis.version ?? 'Unknown Version',
+    version: _analysis.version ?? 'Unknown',
     sessionDuration: _analysis.sessionDuration != null
         ? '${_analysis.sessionDuration!.toStringAsFixed(1)}s'
-        : 'Unable to generate',
+        : 'Failed',
     intenseDuration: _analysis.intenseDuration != null
         ? '${_analysis.intenseDuration!.toStringAsFixed(1)}s'
-        : 'Unable to generate',
+        : 'Failed',
     maxGForce: _analysis.maxGForce != null
         ? '${_analysis.maxGForce!.toStringAsFixed(2)} G'
-        : 'Unable to generate',
+        : 'Failed',
     fatigueIndex: _analysis.fatigueIndex != null
         ? '${(_analysis.fatigueIndex! * 100).toStringAsFixed(0)}%'
-        : 'Unable to generate',
+        : 'Failed',
     maxGpsSpeed: _analysis.maxGpsSpeed != null
         ? '${_analysis.maxGpsSpeed!.toStringAsFixed(1)} m/s'
-        : 'Unreliable gps data',
+        : 'Failed',
   );
 
   void initialize() {
