@@ -12,9 +12,31 @@ class ActiveSessionMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(8),
-      child: Column(children: [Text(title), Text(value)]),
+    final theme = Theme.of(context);
+
+    return Card(
+      child: SizedBox(
+        height: 88,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.fade,
+              ),
+              Text(value,
+              maxLines: 2,
+              overflow: TextOverflow.fade,),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -17,36 +17,55 @@ class ActiveSessionDashboard extends StatelessWidget {
         ? context.read<ActiveSessionViewModel>().analysisUi
         : null;
 
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      mainAxisSpacing: 8,
-      crossAxisSpacing: 8,
-      childAspectRatio: 2,
+    return Column(
       children: [
-        ActiveSessionMetricCard(
-          title: 'Session Duration',
-          value: metrics?.sessionDuration ?? '--',
+        Row(
+          children: [
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Session Duration',
+                value: metrics?.sessionDuration ?? '--',
+              ),
+            ),
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Intense Duration',
+                value: metrics?.intenseDuration ?? '--',
+              ),
+            ),
+          ],
         ),
-        ActiveSessionMetricCard(
-          title: 'Intense Duration',
-          value: metrics?.intenseDuration ?? '--',
+        Row(
+          children: [
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Max G-Force',
+                value: metrics?.maxGForce ?? '--',
+              ),
+            ),
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Max GPS Speed',
+                value: metrics?.maxGpsSpeed ?? '--',
+              ),
+            ),
+          ],
         ),
-        ActiveSessionMetricCard(
-          title: 'Max G-Force',
-          value: metrics?.maxGForce ?? '--',
-        ),
-        ActiveSessionMetricCard(
-          title: 'Max GPS Speed',
-          value: metrics?.maxGpsSpeed ?? '--',
-        ),
-        ActiveSessionMetricCard(
-          title: 'Fatigue Index',
-          value: metrics?.fatigueIndex ?? '--',
-        ),
-        ActiveSessionMetricCard(
-          title: 'Analysis version',
-          value: metrics?.version ?? '--',
+        Row(
+          children: [
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Fatigue Index',
+                value: metrics?.fatigueIndex ?? '--',
+              ),
+            ),
+            Expanded(
+              child: ActiveSessionMetricCard(
+                title: 'Analysis version',
+                value: metrics?.version ?? '--',
+              ),
+            ),
+          ],
         ),
       ],
     );
